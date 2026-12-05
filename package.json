@@ -1,0 +1,15 @@
+{
+  "name": "filou-french-learning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Persian-first French learning application",
+  "scripts": {
+    "dev": "node scripts/serve.js",
+    "test": "node --test",
+    "test:e2e": "playwright test",
+    "check": "node --check filou-plus.js && node --check filou-cloud.js && node --check filou-3d.js && node --check api/tutor.js && node --check api/health.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}
