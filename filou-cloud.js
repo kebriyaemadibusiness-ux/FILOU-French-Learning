@@ -18,9 +18,10 @@
       alert("برای فعال‌سازی همگام‌سازی ابری، پروژه‌ی Supabase بساز، جدول supabase/schema.sql را اجرا کن و URL و anon key عمومی را در filou-config.js قرار بده. کلید service_role را هرگز در مرورگر قرار نده.");
       return;
     }
-    app.insertAdjacentHTML("beforeend", '<section class="game-panel" id="filou-cloud-panel"><h3>همگام‌سازی ابری</h3><input class="inp" id="filou-cloud-email" type="email" autocomplete="email" placeholder="ایمیل"><button class="main" id="filou-cloud-login">ارسال لینک ورود</button><button class="ghost" id="filou-cloud-sync">همگام‌سازی پیشرفت</button><p class="m" id="filou-cloud-status" aria-live="polite"></p></section>');
+    app.insertAdjacentHTML("beforeend", '<section class="game-panel" id="filou-cloud-panel"><h3>همگام‌سازی ابری</h3><input class="inp" id="filou-cloud-email" type="email" autocomplete="email" placeholder="ایمیل"><button class="main" id="filou-cloud-login">ارسال لینک ورود</button><button class="ghost" id="filou-cloud-sync">ذخیره‌ی پیشرفت در ابر</button><button class="ghost" id="filou-cloud-download">بارگذاری پیشرفت از ابر</button><p class="m" id="filou-cloud-status" aria-live="polite"></p></section>');
     document.querySelector("#filou-cloud-login").onclick = login;
     document.querySelector("#filou-cloud-sync").onclick = sync;
+    document.querySelector("#filou-cloud-download").onclick = download;
     await status();
   }
 
@@ -63,5 +64,22 @@
     } catch (e) { el.textContent = "همگام‌سازی انجام نشد: " + e.message; }
   }
 
-  window.filouCloud = { open, sync, configured };
+  async function download() {
+    const el = document.querySelector("#filou-cloud-status");
+    try {
+      const c = await client();
+      const { data: sessionData, error: sessionError } = await c.auth.getSession();
+      if (sessionError) throw sessionError;
+      const user = sessionData.session?.user;
+      if (!user) { el.textContent = "ابتدا وارد حساب شو."; return; }
+      const { data, error } = await c.from("learner_progress").select("payload,updated_at").eq("user_id", user.id).maybeSingle();
+      if (error) throw error;
+      if (!data?.payload) { el.textContent = "هنوز نسخه‌ای در ابر ذخیره نشده است."; return; }
+      if (!confirm("پیشرفت ذخیره‌شده در ابر جایگزین پیشرفت محلی این بخش شود؟ قبل از ادامه می‌توانی از پروفایل پشتیبان بگیری.")) return;
+      window.filouPlus?.setProgress?.(data.payload);
+      el.textContent = "پیشرفت ابری بارگذاری شد. صفحه را بازخوانی کن تا آمار به‌روز شود.";
+    } catch (e) { el.textContent = "بارگذاری انجام نشد: " + e.message; }
+  }
+
+  window.filouCloud = { open, sync, download, configured };
 })();
