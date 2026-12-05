@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FILOU | مدرس جامع و همراه یادگیری زبان فرانسوی</title>
+<link rel="manifest" href="./manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef1f7;--card:#fff;--ink:#0f1a3a;--mut:#5b678a;--line:#d9dfec;--pri:#1f3fb4;--onpri:#fff;--acc:#a67a1f;--ok:#12804f;--okbg:#e1f4ea;--bad:#c93a4b;--badbg:#fce7ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -285,6 +286,9 @@ body:after{width:280px;height:280px;right:-140px;bottom:8%;background:radial-gra
 .speech-box{background:var(--bg);border:1px dashed var(--pri);border-radius:14px;padding:12px;margin:12px 0}.speech-result{font-size:14px;color:var(--mut);margin-top:8px;word-break:break-word}
 @media(max-width:390px){.teacher-launch{grid-template-columns:1fr}.teacher-example .fr{font-size:17px}}
 
+
+.filou-3d-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.hero-mascot.filou-3d-ready .mas{opacity:0}.hero-mascot{isolation:isolate}
+@media(prefers-reduced-motion:reduce){.filou-3d-canvas{display:none}.hero-mascot .mas{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -902,6 +906,10 @@ function openSpeaking(){let phrases=[['Bonjour, je m’appelle…','سلام، �
 function openDaily(){let days=[['روز ۱ تا ۳','سلام و معرفی خودت؛ نام، ملیت و محل زندگی'],['روز ۴ تا ۶','سؤال پرسیدن و جواب دادن؛ اسم، سن، شغل و زبان'],['روز ۷ تا ۹','کافه و رستوران؛ سفارش، درخواست و پرداخت'],['روز ۱۰ تا ۱۲','خرید؛ قیمت، رنگ، اندازه و امتحان کردن'],['روز ۱۳ تا ۱۵','شهر و مسیر؛ آدرس پرسیدن و حمل‌ونقل'],['روز ۱۶ تا ۱۸','روتین روزانه؛ ساعت، روزها و کارهای روزمره'],['روز ۱۹ تا ۲۱','خانواده، علایق و توصیف آدم‌ها'],['روز ۲۲ تا ۲۴','گذشته و آینده نزدیک؛ دیروز و برنامه فردا'],['روز ۲۵ تا ۲۷','مکالمه‌ی تلفنی، قرار گذاشتن و نظر دادن'],['روز ۲۸ تا ۳۰','شبیه‌سازی یک روز کامل در فرانسه']];let h='<div class="game-panel"><span class="game-kicker">30-DAY SPEAKING QUEST</span><h2>نقشه‌ی ۳۰ روزه‌ی مکالمه</h2><p>هر روز: ۲۰ دقیقه درس، ۱۰ دقیقه گوش دادن و ۱۰ دقیقه حرف زدن بدون نگاه به متن.</p>';days.forEach((d,i)=>h+=`<div class="speak-line"><div><b>${d[0]}</b><div class="m">${d[1]}</div></div><span>${i<3?'🌱':i<7?'🗣️':i<9?'🚀':'⭐'}</span></div>`);h+='<p class="m">برای پیشرفت واقعی، هر روز یک دقیقه صدای خودت را ضبط کن و روزهای قبل را با روزهای بعد مقایسه کن.</p><button class="main" onclick="openSpeaking()">شروع تمرین امروز</button></div>';gameBack('چالش ۳۰ روزه',h)}
 home();
 </script>
+<script src="./filou-config.js" defer></script>
 <script src="./filou-plus.js" defer></script>
+<script src="./filou-cloud.js" defer></script>
+<script type="module" src="./filou-3d.js"></script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body>
 </html>
