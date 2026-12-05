@@ -15,6 +15,7 @@ test("A1–B2 curriculum can open a lesson and record a correct answer", async (
   await expect(page.getByText(/A1 · پایه و آشنایی/)).toBeVisible();
   await expect(page.getByText(/B2 · تسلط و ظرافت/)).toBeVisible();
   await page.getByRole("button", { name: /معرفی خود/ }).click();
+  await expect(page.getByText("توضیح فارسی")).toBeVisible();
   await page.getByRole("button", { name: "Je m’appelle Sara." }).click();
   await expect(page.getByText(/آفرین! \+۲۰ XP/)).toBeVisible();
 });
