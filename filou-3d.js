@@ -74,7 +74,7 @@
     const hat = new THREE.Group();
     head.add(hat);
     hat.position.set(0.05, 0.92, 0);
-    sphere(hat, 0, 0.05, 0, 0.58, 0.19, 0.48, pink);
+    const hatCap = sphere(hat, 0, 0.05, 0, 0.58, 0.19, 0.48, pink);
     const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.08, 48), gold);
     brim.position.y = -0.08;
     hat.add(brim);
@@ -90,6 +90,19 @@
     const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), gold);
     star.position.set(1.35, 1.15, 0.2);
     group.add(star);
+    const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.13, 12, 40), mat(0xe74b63));
+    scarf.position.set(0, -0.34, 0.02);
+    scarf.rotation.x = Math.PI / 2;
+    scarf.visible = false;
+    group.add(scarf);
+    window.addEventListener("filou:cosmetic", event => {
+      const item = event.detail;
+      hatCap.material.color.set(item === "crown" ? 0xffc857 : item === "royal" ? 0x7d9cff : 0xff9fae);
+      brim.material.color.set(item === "crown" ? 0xffd700 : 0xffc857);
+      scarf.visible = item === "scarf";
+      star.visible = item === "star";
+      body.material.color.set(item === "royal" ? 0x536dfe : 0x7d9cff);
+    });
 
     const resize = () => {
       const width = Math.max(140, host.clientWidth || 210);
