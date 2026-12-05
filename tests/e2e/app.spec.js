@@ -37,3 +37,30 @@ test("API health endpoint reports configuration without exposing secrets", async
   expect(body.service).toBe("filou");
   expect(typeof body.aiConfigured).toBe("boolean");
 });
+
+
+test("existing teacher and roleplay features remain available", async ({ page }) => {
+  await page.goto("/FILOU-dreamworld-character%281%29.html");
+  await expect(page.getByRole("button", { name: /مدرس جامع فیلو/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /ماموریت مکالمه/ })).toBeVisible();
+});
+
+test("mobile layout stays within viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/FILOU-dreamworld-character%281%29.html");
+  await expect(page.locator(".fp-nav")).toBeVisible();
+  const overflows = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  expect(overflows).toBeFalsy();
+});
+
+test("chat renders learner input as text, not executable HTML", async ({ page }) => {
+  await page.route("**/api/tutor", route => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "not configured" }) }));
+  await page.goto("/FILOU-dreamworld-character%281%29.html");
+  await page.getByRole("button", { name: /گفت‌وگو/ }).click();
+  const payload = '<img src=x onerror="window.__xss=1">';
+  await page.locator("#fp-input").fill(payload);
+  await page.getByRole("button", { name: "ارسال پیام" }).click();
+  await expect(page.locator("#fp-log .fp-user")).toHaveText(payload);
+  await expect(page.locator("#fp-log img")).toHaveCount(0);
+  expect(await page.evaluate(() => window.__xss || 0)).toBe(0);
+});
