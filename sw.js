@@ -6,6 +6,7 @@ const SHELL = [
   "./filou-plus.js",
   "./filou-config.js",
   "./filou-cloud.js",
+  "./filou-3d.js",
   "./manifest.webmanifest",
   "./icons/filou.svg"
 ];
