@@ -1,7 +1,7 @@
 /* Progressive 3D FILOU avatar. Original illustrated mascot remains the fallback. */
 (async () => {
   const host = document.querySelector(".hero-mascot");
-  if (!host || !("WebGLRenderingContext" in window)) return;
+  if (!host || !("WebGLRenderingContext" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try {
     const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js");
     const scene = new THREE.Scene();
@@ -90,6 +90,7 @@
     const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), gold);
     star.position.set(1.35, 1.15, 0.2);
     group.add(star);
+    star.visible = false;
     const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.13, 12, 40), mat(0xe74b63));
     scarf.position.set(0, -0.34, 0.02);
     scarf.rotation.x = Math.PI / 2;
