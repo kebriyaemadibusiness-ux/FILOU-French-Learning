@@ -709,7 +709,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').re
 let S={done:{},xp:0,streak:0,last:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fr-fa-v3')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('fr-fa-v3',JSON.stringify(S))}catch(e){}};
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace('…',''));u.lang='fr-FR';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function say(t){try{const synth=window.speechSynthesis;if(!synth||!window.SpeechSynthesisUtterance)return;const u=new SpeechSynthesisUtterance(String(t).replace('…',''));u.lang='fr-FR';u.rate=1.05;const voices=synth.getVoices();const voice=voices.find(v=>/^fr[-_]fr$/i.test(v.lang))||voices.find(v=>/^fr/i.test(v.lang));if(voice)u.voice=voice;if(synth.speaking||synth.pending)synth.cancel();synth.speak(u)}catch(e){}}
 const ring=(p,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 44 44" role="img" aria-label="پیشرفت"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="${113.1*(1-p)}" transform="rotate(-90 22 22)" style="animation:dr 1.1s ease-out"/><text x="22" y="25.5" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)">${fa(Math.round(p*100))}٪</text></svg>`;
 let L={};
 const NOS=['اشکال نداره، ادامه بده','این یکی دوباره تکرار می‌شه'],HI=['من <span class="fr">Filou</span> هستم؛ این کلمه به فرانسوی یعنی «شیطون و بازیگوش».','<span class="fr">Bonjour</span> ! امروز هم یه قدم جلوتر.','هر روز ۳ درس، یه ماه بعد حرف می‌زنی.','تلفظ رو بلند تکرار کن؛ گوش و زبون با هم یاد می‌گیرن.'];
